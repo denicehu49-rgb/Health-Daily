@@ -3,39 +3,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>每日健康计划</title>
+<title>🌿 每日健康计划</title>
 <style>
-body{font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#f0f9f0;}
-.card{background:white;border-radius:16px;padding:20px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
-h1{color:#2d7a2d;text-align:center;}
-h2{color:#388e3c;border-left:4px solid #66bb6a;padding-left:10px;}
-.bili{background:#fff0f5;color:#fb7299;border:1px solid #ffd0e0;display:block;padding:12px;border-radius:10px;text-decoration:none;margin:8px 0;font-weight:600;}
-.quote{text-align:center;color:#388e3c;font-style:italic;padding:16px;background:#e8f5e9;border-radius:12px;}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+:root {
+  --green: #2d6a4f;
+  --green-light: #40916c;
+  --green-pale: #d8f3dc;
+  --green-bg: #f0f7f2;
+  --orange: #e76f51;
+  --blue: #457b9d;
+  --text: #2d3436;
+  --text-soft: #636e72;
+  --card-bg: #ffffff;
+  --bili-pink: #fb7299;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  background: var(--green-bg);
+  min-height: 100vh;
+  padding: 0 0 40px;
+}
+
+/* ── 顶部 Banner ── */
+.banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+  color: white;
+  padding: 32px 24px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.banner-date {
+  font-size: 13px;
+  opacity: 0.7;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.banner-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  position: relative;
+}
+.banner-sub {
+  font-size: 13px;
+  opacity: 0.65;
+  position: relative;
+}
+
+/* ── 主内容 ── */
+.container { max-width: 620px; margin: 0 auto; padding: 0 16px; }
+
+/* ── 卡片 ── */
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 22px 20px;
+  margin: 16px 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.icon-green { background: var(--green-pale); }
+.icon-orange { background: #fde8e4; }
+.icon-blue { background: #e3eef6; }
+.icon-yellow { background: #fef9e7; }
+.icon-purple { background: #f0e6f6; }
+
+.card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.card-body { font-size: 14px; color: var(--text-soft); line-height: 1.9; }
+
+/* ── 打卡清单 ── */
+.checklist { margin-top: 14px; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f0f0f0;
+  font-size: 14px; color: var(--text);
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item input[type=checkbox] {
+  width: 18px; height: 18px;
+  accent-color: var(--green-light);
+  cursor: pointer; flex-shrink: 0;
+}
+.check-item label { cursor: pointer; flex: 1; }
+
+/* ── 视频区域 ──
+   ★★★ 更新视频只需修改这个区域的 href 和文字 ★★★ */
+.video-section { margin-top: 16px; }
+.video-label {
+  font-size: 12px; color: #aaa;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.video-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 1px solid transparent;
+}
+.video-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.video-btn:last-child { margin-bottom: 0; }
+
+.btn-bili {
+  background: #fff5f8;
+  border-color: #ffd6e4;
+  color: #c94a6e;
+}
+.btn-bili .v-platform {
+  background: var(--bili-pink);
+  color: white;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 6px;
+  flex-shrink: 0;
+}
+.v-title { font-size: 13px; font-weight: 600; line-height: 1.4; flex: 1; }
+
+/* ── 知识卡 ── */
+.tip-box {
+  background: linear-gradient(135deg, #e8f4f8, #f0f8ff);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px; color: #2c4a6e;
+  line-height: 1.8;
+}
+
+/* ── 参考文献 ── */
+.ref-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #f0f0f0;
+  font-size: 13px; color: var(--text-soft); line-height: 1.7;
+}
+.ref-item:last-child { border-bottom: none; }
+.tag {
+  display: inline-block; padding: 2px 9px;
+  border-radius: 20px; font-size: 11px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+}
+.tag-ex { background: var(--green-pale); color: var(--green); }
+.tag-diet { background: #fde8e4; color: #c0392b; }
+
+/* ── 格言 ── */
+.quote-box {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+  color: #b7e4c7;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+}
+.quote-mark { font-size: 32px; opacity: 0.3; line-height: 1; display: block; }
+
+/* ── 底部 ── */
+.footer {
+  text-align: center; padding: 24px 0 8px;
+  color: #bbb; font-size: 12px; letter-spacing: 1px;
+}
 </style>
 </head>
 <body>
-<h1>🌿 今日健康计划</h1>
 
-<div class="card">
-  <h2>🏃 今日运动</h2>
-  <p>散步30分钟 + 拉伸10分钟，保持身体活力</p>
-  <a class="bili" href="https://www.bilibili.com/video/BV14KdwBpEar/" target="_blank">📺 睡前按摩+冥想｜15min深度放松</a>
-  <a class="bili" href="https://www.bilibili.com/video/BV1VB4y1W7Aw/" target="_blank">📺 腰肌劳损自救｜15min缓解腰痛</a>
+<!-- ════ 顶部 Banner ════ -->
+<div class="banner">
+  <div class="banner-date" id="dateDisplay">加载中...</div>
+  <div class="banner-title">🌿 每日健康计划</div>
+  <div class="banner-sub">坚持健康，从今天开始</div>
 </div>
 
-<div class="card">
-  <h2>🥗 今日饮食</h2>
-  <p>早餐：燕麦+鸡蛋 / 午餐：蔬菜+蛋白质 / 晚餐：清淡为主</p>
+<div class="container">
+
+  <!-- ════ 运动卡片 ════ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">🏃</div>
+      <div class="card-title">今日运动计划</div>
+    </div>
+    <div class="card-body" id="exerciseContent">
+      散步30分钟 + 拉伸10分钟，保持身体活力
+    </div>
+
+    <!-- 打卡清单 -->
+    <div class="checklist">
+      <div class="check-item">
+        <input type="checkbox" id="c1"><label for="c1">✅ 完成今日运动</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c2"><label for="c2">🔥 运动前热身5分钟</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c3"><label for="c3">🧘 运动后拉伸放松</label>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         ★ 更新视频：修改下面每个 <a> 的 href 和文字
+         ══════════════════════════════════════════ -->
+    <div class="video-section">
+      <div class="video-label">📺 推荐视频</div>
+
+      <a class="video-btn btn-bili"
+         href="https://www.bilibili.com/video/BV1QcdSBcEGY/"
+         target="_blank">
+        <span class="v-platform">B站</span>
+        <span class="v-title">古法健身操｜拉伸全身·疏通气血</span>
+      </a>
+
+      <a class="video-btn btn-bili"
+         href="https://www.bilibili.com/video/BV14KdwBpEar/"
+         target="_blank">
+        <span class="v-platform">B站</span>
+        <span class="v-title">睡前按摩+冥想｜15min深度放松</span>
+      </a>
+
+      <a class="video-btn btn-bili"
+         href="https://www.bilibili.com/video/BV1VB4y1W7Aw/"
+         target="_blank">
+        <span class="v-platform">B站</span>
+        <span class="v-title">腰肌劳损自救｜15min缓解腰痛</span>
+      </a>
+
+      <!-- 新增视频复制上面一段，改 href 和文字即可 -->
+
+    </div>
+  </div>
+
+  <!-- ════ 饮食卡片 ════ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-orange">🥗</div>
+      <div class="card-title">今日饮食建议</div>
+    </div>
+    <div class="card-body" id="dietContent">
+      早餐：燕麦粥 + 水煮蛋<br>
+      午餐：杂粮饭 + 清炒蔬菜 + 豆腐<br>
+      晚餐：小米粥 + 凉拌黄瓜 + 清蒸鱼
+    </div>
+    <div class="checklist">
+      <div class="check-item">
+        <input type="checkbox" id="c4"><label for="c4">🌅 早餐已完成</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c5"><label for="c5">☀️ 午餐已完成</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c6"><label for="c6">🌙 晚餐已完成</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c7"><label for="c7">💧 今日饮水 ≥ 1500ml</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ 今日小知识 ════ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🔬</div>
+      <div class="card-title">今日健康小知识</div>
+    </div>
+    <div class="tip-box" id="tipContent">
+      每天保持适量运动，不仅能增强体质，还能促进大脑分泌内啡肽，改善情绪和睡眠质量。研究显示，每周150分钟的中等强度运动，可使心血管疾病风险降低35%。
+    </div>
+  </div>
+
+  <!-- ════ 参考文献 ════ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">📚</div>
+      <div class="card-title">健康参考文献</div>
+    </div>
+    <div class="ref-item">
+      <span class="tag tag-ex">运动</span>
+      <span>成年人每周至少150分钟中等强度有氧运动（美国运动医学会 ACSM 指南）</span>
+    </div>
+    <div class="ref-item">
+      <span class="tag tag-diet">饮食</span>
+      <span>《中国居民膳食指南 2022》：每天摄入12种以上食物，每周25种以上</span>
+    </div>
+    <div class="ref-item">
+      <span class="tag tag-ex">运动</span>
+      <span>每天步行8000步可显著降低全因死亡率（JAMA Internal Medicine, 2021）</span>
+    </div>
+    <div class="ref-item">
+      <span class="tag tag-diet">饮食</span>
+      <span>地中海饮食模式可有效降低心血管疾病风险（NEJM, 2018）</span>
+    </div>
+
+    <!-- 新增文献：复制上面一行 <div class="ref-item">...</div> 修改内容 -->
+
+  </div>
+
+  <!-- ════ 今日格言 ════ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-purple">💬</div>
+      <div class="card-title">今日格言</div>
+    </div>
+    <div class="quote-box">
+      <span class="quote-mark">"</span>
+      <span id="quoteContent">健康是最好的投资，坚持是最大的胜利</span>
+      <span class="quote-mark">"</span>
+    </div>
+  </div>
+
 </div>
 
-<div class="card">
-  <h2>📚 健康知识</h2>
-  <p>每天步行8000步可显著降低全因死亡率（JAMA, 2021）</p>
-  <p>《中国居民膳食指南2022》：每天摄入12种以上食物</p>
-</div>
+<div class="footer">每天进步一点点 · 健康管理助手自动生成</div>
 
-<div class="card">
-  <div class="quote">💬 健康是最好的投资，坚持是最大的胜利</div>
-</div>
+<script>
+// 显示今日日期
+const d = new Date();
+document.getElementById('dateDisplay').textContent =
+  d.getFullYear() + ' 年 ' + (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日';
+</script>
 </body>
 </html>
